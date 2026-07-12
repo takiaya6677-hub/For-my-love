@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Love</title>
+<style>body{margin:0;display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(45deg,#ff5f9e,#ffd6e8);font-family:Arial}.card{background:#fff8;padding:30px;border-radius:20px;text-align:center}button{padding:12px 24px;border:none;border-radius:20px;margin:8px}.yes{background:#e91e63;color:#fff}.no{background:#fff}</style></head><body><div class='card' id='s'><h1>❤️ Our Love Story ❤️</h1><button onclick='a()'>START</button></div><script>
+const s=document.getElementById('s');
+function a(){s.innerHTML=`<h2>Do You Love Me?</h2><button class=yes id=y>YES</button><button class=no id=n>NO</button>`;y.onclick=b;n.onclick=()=>move(n,y)}
+function b(){s.innerHTML=`<h2>Do You Trust Me?</h2><button class=yes id=y2>YES</button><button class=no id=n2>NO</button>`;y2.onclick=c;n2.onclick=()=>move(n2,y2)}
+function c(){s.innerHTML=`<h2>💍 Will You Be Mine?</h2><button class=yes id=y3>YES ❤️</button><button class=no id=n3>NO</button>`;y3.onclick=()=>{s.innerHTML='<h1>❤️ I LOVE YOU ❤️</h1><p>Forever & Always 💖</p>'};n3.onclick=()=>move(n3,y3)}
+function move(no,yes){let sc=(parseFloat(no.dataset.s)||1)-.1;no.dataset.s=sc;no.style.transform='scale('+Math.max(sc,.2)+')';yes.style.transform='scale('+(2-sc)+')';no.style.position='relative';no.style.left=(Math.random()*200-100)+'px';no.style.top=(Math.random()*120-60)+'px';if(sc<=.2)no.style.display='none';}
+</script></body></html>
